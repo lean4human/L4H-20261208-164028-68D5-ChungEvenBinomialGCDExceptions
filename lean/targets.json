@@ -9,5 +9,33 @@
   "harness_revision": "abebdce16014650a62b105edfc9566425543bd7f",
   "repository": "lean4human/L4H-20261208-164028-68D5-ChungEvenBinomialGCDExceptions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine exactly which such $n$ satisfy $\\gcd B_1(n)\\ne np$ by proving the following residue criterion.\n\nFor each prime $q\\le n$, define\n$$C_q(n,k)=\\#\\{i\\ge 1\\mid q^i\\le n,\\ (k\\bmod q^i)+((n-k)\\bmod q^i)\\ge q^i\\},\\qquad t_q=\\nu_q(n)+\\mathbf{1}_{q=p}.$$\nHere $\\nu_q(n)$ is the largest integer $a\\ge 0$ with $q^a\\mid n$. A row is exceptional if and only if some prime $q\\le n$ fails the following test. Every admissible $k$ has $C_q(n,k)\\ge t_q$, and at least one admissible $k$ has $C_q(n,k)=t_q$.\n\nThe test can be run from $n$ by enumerating prime powers up to $n$ and using remainders and coprimality. It requires no binomial coefficient calculations.",
+          "title": "Even exceptions to Chung’s central binomial gcd formula",
+          "value": "The criterion reduces exceptional even rows to explicit base-q carry conditions with a finite set of primes and admissible indices."
+        },
+        "zh": {
+          "statement": "证明下列余数判据，确定哪些满足假设的 $n$ 使得 $\\gcd B_1(n)\\ne np$。\n\n对每个素数 $q\\le n$，定义\n$$C_q(n,k)=\\#\\{i\\ge 1\\mid q^i\\le n,\\ (k\\bmod q^i)+((n-k)\\bmod q^i)\\ge q^i\\},\\qquad t_q=\\nu_q(n)+\\mathbf{1}_{q=p}.$$\n这里 $\\nu_q(n)$ 是满足 $q^a\\mid n$ 的最大非负整数 $a$。一行是异常行，当且仅当存在某个素数 $q\\le n$ 未通过下面的检验。每个合格下标 $k$ 都满足 $C_q(n,k)\\ge t_q$，并且至少有一个合格下标 $k$ 满足 $C_q(n,k)=t_q$。\n\n从 $n$ 出发，枚举不超过 $n$ 的素数幂，再做取余和互素性检验即可执行此判据，无需求出二项式系数。",
+          "title": "Chung 中央带二项式系数最大公约数公式的偶数异常行",
+          "value": "这个判据把偶数异常行的分类化为对有限多个素数及合格下标的进位检验。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Chan-Liang Chung"
+        ],
+        "locator": "§5, p. 11, first clause of the unnumbered Problem (“Determine the even integers n that are not prime powers and satisfy gcd B₁(n) ≠ np.”). Definitions on pp. 2–3.",
+        "path": "README.md",
+        "prior_credit": "Chung poses the classification in §5 of arXiv:2612.11603v1. Lemma 3.1 describes when a prime divisor of the row has its baseline exponent in an individual coefficient. Corollary 3.6 proves divisibility by np, Theorem 4.3 describes the prime support in the odd or sufficiently large range, and Theorem 4.5 proves that all rows 2^r+2 with r ≥ 3 are exceptional. Section 5 illustrates the binary digit obstruction at n=42.",
+        "revision": "36c54992ff1de03edfdead9820d8f976cfafa4a1",
+        "sha256": "cf1606200b3bf2e2b0db48840366750356c80405a36d9c7a1fab9ce3af8df909"
+      },
+      "state": "preparing",
+      "target_digest": "fbe31310ccd52c3fc403872cead74ca4ff4a5ea50801b0c74fc11e1ac0a6fc65"
+    }
+  }
 }
