@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 2$ be even and assume that $n$ is not a prime power.",
+      "id": "even-exception-domain",
+      "lean_fragment": "∀ n P p e : ℕ, 2 ≤ n → Even n → ¬ IsPrimePow n → chungMaxPrimePower n P p e →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P=p^e$ be the largest prime power at most $n$, with $p$ prime and $e\\ge 1$.",
+      "id": "maximum-prime-power",
+      "lean_fragment": "p.Prime ∧ 0 < e ∧ P = p ^ e ∧ P ≤ n ∧\n    ∀ q f : ℕ, q.Prime → 0 < f → q ^ f ≤ n → q ^ f ≤ P",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An index $k$ is admissible if $n-P<k<P$ and $\\gcd(n,k)=1$. Set $B_1(n)=\\{\\binom{n}{k}\\mid k\\text{ is admissible}\\}$, with $\\gcd\\varnothing=0$.",
+      "id": "strict-central-coprime-coefficients",
+      "lean_fragment": "(Finset.range (n + 1)).filter fun k => n - P < k ∧ k < P ∧ n.Coprime k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$C_q(n,k)=\\#\\{i\\ge 1\\mid q^i\\le n,\\ (k\\bmod q^i)+((n-k)\\bmod q^i)\\ge q^i\\},\\qquad t_q=\\nu_q(n)+\\mathbf{1}_{q=p}.$$",
+      "id": "finite-carry-count",
+      "lean_fragment": "q ^ i ≤ k % q ^ i + (n - k) % q ^ i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A row is exceptional if and only if some prime $q\\le n$ fails the following test. Every admissible $k$ has $C_q(n,k)\\ge t_q$, and at least one admissible $k$ has $C_q(n,k)=t_q$.",
+      "id": "exact-exception-classification",
+      "lean_fragment": "((chungCentralCoprimeCoefficients n P).gcd id ≠ n * p ↔\n      chungDigitException n P p = true)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-36c54992ff1de03edfdead9820d8f976cfafa4a1",
+  "reading": {
+    "en": {
+      "contribution": "The target states an exact finite classification using base-q carries. The test calculates the largest prime power, checks the strict coprime band and compares the carry counts with the baseline valuations.",
+      "credit": "Chan-Liang Chung posed the first clause of the Problem in arXiv:2612.11603v1, §5, p. 11. The argument uses Kummer’s theorem and Chung’s definitions on pp. 2–3. Chung’s Theorem 4.5 proves the exceptional family 2^r + 2 for r ≥ 3.",
+      "motivation": "Chung asks which even rows outside the prime powers have central coprime binomial gcd different from the baseline np.",
+      "statement": "Determine exactly which such $n$ satisfy $\\gcd B_1(n)\\ne np$ by proving the following residue criterion.\n\nFor each prime $q\\le n$, define\n$$C_q(n,k)=\\#\\{i\\ge 1\\mid q^i\\le n,\\ (k\\bmod q^i)+((n-k)\\bmod q^i)\\ge q^i\\},\\qquad t_q=\\nu_q(n)+\\mathbf{1}_{q=p}.$$\nHere $\\nu_q(n)$ is the largest integer $a\\ge 0$ with $q^a\\mid n$. A row is exceptional if and only if some prime $q\\le n$ fails the following test. Every admissible $k$ has $C_q(n,k)\\ge t_q$, and at least one admissible $k$ has $C_q(n,k)=t_q$.\n\nThe test can be run from $n$ by enumerating prime powers up to $n$ and using remainders and coprimality. It requires no binomial coefficient calculations.",
+      "title": "Even exceptions to Chung’s central binomial gcd formula"
+    },
+    "zh": {
+      "contribution": "目标给出逐行可执行的充要判据。由 n 算出最大素数幂，筛出严格中央带中的互素下标，再按素数比较进位数与基准指数。",
+      "credit": "原题见 Chan-Liang Chung 的 arXiv:2612.11603v1 第 5 节第 11 页无编号 Problem 第一问。定义见第 2–3 页，判据使用 Kummer 定理。Chung 的定理 4.5 已证明 r ≥ 3 时 2^r + 2 为异常行。",
+      "motivation": "Chung 询问哪些并非素数幂的偶数行，其严格中央带互素二项式系数的最大公约数偏离基准值 np。",
+      "statement": "证明下列余数判据，确定哪些满足假设的 $n$ 使得 $\\gcd B_1(n)\\ne np$。\n\n对每个素数 $q\\le n$，定义\n$$C_q(n,k)=\\#\\{i\\ge 1\\mid q^i\\le n,\\ (k\\bmod q^i)+((n-k)\\bmod q^i)\\ge q^i\\},\\qquad t_q=\\nu_q(n)+\\mathbf{1}_{q=p}.$$\n这里 $\\nu_q(n)$ 是满足 $q^a\\mid n$ 的最大非负整数 $a$。一行是异常行，当且仅当存在某个素数 $q\\le n$ 未通过下面的检验。每个合格下标 $k$ 都满足 $C_q(n,k)\\ge t_q$，并且至少有一个合格下标 $k$ 满足 $C_q(n,k)=t_q$。\n\n从 $n$ 出发，枚举不超过 $n$ 的素数幂，再做取余和互素性检验即可执行此判据，无需求出二项式系数。",
+      "title": "Chung 中央带二项式系数最大公约数公式的偶数异常行"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-164028-68D5-ChungEvenBinomialGCDExceptions",
+  "review_scope": {
+    "boundary_cases": "At n = 6, P = 5 and the coprime band is empty. The paper’s gcd convention gives 0, and the classifier reports an exception. Row 42 also gives an exception and row 14 passes.",
+    "correspondence": {
+      "conclusion": "The row is exceptional precisely when a prime ≤ n fails the universal lower-bound and existential attainment test on its base-q carry counts.",
+      "correspondence": "The left side of the biconditional is the source’s exceptional set. The right side computes membership from n by bounded prime power enumeration, coprimality, residues and divisibility. Kummer identifies the carry count with the coefficient valuation, and taking the minimum recovers the finite gcd for a nonempty band. The attainment clause handles the empty band.",
+      "definitions": "Chung’s largest prime power, strict central coprime index set and finite gcd are implemented by chungMaxPrimePower, chungCentralIndices and the gcd of chungCentralCoprimeCoefficients.",
+      "hypotheses": "Every even n ≥ 2 outside the prime powers, with its maximal prime power P = p^e. All admissible k obey n − P < k < P and gcd(n,k) = 1.",
+      "reviewer": "site-review-svHn7MJ5aZKDQ0D7kCN8UdcgwRUX2c7LS10J-GFeJ1M",
+      "scope": "The first clause of the unnumbered Problem in full. The adjacent questions concern infinitude outside 2^r + 2 and the upper bound on excess valuations.",
+      "source_statement": "Chan-Liang Chung, arXiv:2612.11603v1, §5, printed p. 11. “Determine the even integers n that are not prime powers and satisfy gcd B₁(n) ≠ np.”"
+    },
+    "dependencies": "The target and exact proof use Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679. The matching definitions and maximal-power existence were independently checked at TrureTuring 04381babe019ea5fedd5b1f763512b3abfc10ef7.",
+    "domains": "Natural rows, prime bases, positive exponents and bounded natural indices. The gcd is taken on the finite set of positive coefficient values when its index set is nonempty.",
+    "nonvacuity": "The distinguished maximal prime power exists for every eligible n. Lean independently verified both exceptional and ordinary examples.",
+    "preparer": "site-publication-36c54992ff1de03edfdead9820d8f976cfafa4a1",
+    "reviewer": "site-review-svHn7MJ5aZKDQ0D7kCN8UdcgwRUX2c7LS10J-GFeJ1M",
+    "source_sha256": "cf1606200b3bf2e2b0db48840366750356c80405a36d9c7a1fab9ce3af8df909",
+    "target_digest": "fbe31310ccd52c3fc403872cead74ca4ff4a5ea50801b0c74fc11e1ac0a6fc65"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chan-Liang Chung"
+    ],
+    "locator": "§5, p. 11, first clause of the unnumbered Problem (“Determine the even integers n that are not prime powers and satisfy gcd B₁(n) ≠ np.”). Definitions on pp. 2–3.",
+    "path": "README.md",
+    "prior_credit": "Chung poses the classification in §5 of arXiv:2612.11603v1. Lemma 3.1 describes when a prime divisor of the row has its baseline exponent in an individual coefficient. Corollary 3.6 proves divisibility by np, Theorem 4.3 describes the prime support in the odd or sufficiently large range, and Theorem 4.5 proves that all rows 2^r+2 with r ≥ 3 are exceptional. Section 5 illustrates the binary digit obstruction at n=42.",
+    "revision": "36c54992ff1de03edfdead9820d8f976cfafa4a1",
+    "sha256": "cf1606200b3bf2e2b0db48840366750356c80405a36d9c7a1fab9ce3af8df909"
+  },
+  "source_digest": "cf1606200b3bf2e2b0db48840366750356c80405a36d9c7a1fab9ce3af8df909",
+  "sources": {
+    "README.md": {
+      "sha256": "cf1606200b3bf2e2b0db48840366750356c80405a36d9c7a1fab9ce3af8df909"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.GCDMonoid.Finset\nimport Mathlib.Algebra.IsPrimePow\nimport Mathlib.Data.Nat.Choose.Factorization\n\n/-- The maximum prime power at most n, with prime base p and positive exponent e. -/\ndef chungMaxPrimePower (n P p e : ℕ) : Prop :=\n  p.Prime ∧ 0 < e ∧ P = p ^ e ∧ P ≤ n ∧\n    ∀ q f : ℕ, q.Prime → 0 < f → q ^ f ≤ n → q ^ f ≤ P\n\n/-- Indices coprime to n in Chung's strict central band. -/\ndef chungCentralIndices (n P : ℕ) : Finset ℕ :=\n  (Finset.range (n + 1)).filter fun k => n - P < k ∧ k < P ∧ n.Coprime k\n\n/-- Chung's finite set of central coprime binomial coefficients. -/\ndef chungCentralCoprimeCoefficients (n P : ℕ) : Finset ℕ :=\n  (chungCentralIndices n P).image (Nat.choose n)\n\n/-- Number of base-q carries when adding k and n - k. -/\ndef chungCarryCount (n k q : ℕ) : ℕ :=\n  ((Finset.Ico 1 (Nat.log q n + 1)).filter fun i =>\n    q ^ i ≤ k % q ^ i + (n - k) % q ^ i).card\n\n/-- Expected q-exponent, computed from n and the distinguished prime p. -/\ndef chungCarryTarget (n p q : ℕ) : ℕ :=\n  ((Finset.Ico 1 (Nat.log q n + 1)).filter fun i => q ^ i ∣ n).card +\n    if q = p then 1 else 0\n\n/-- The least carry count attains the expected exponent for each prime at most n. -/\ndef chungCarryTargetsMatch (n P p : ℕ) : Prop :=\n  ∀ q ∈ Finset.range (n + 1), q.Prime →\n    (∀ k ∈ chungCentralIndices n P, chungCarryTarget n p q ≤ chungCarryCount n k q) ∧\n    (∃ k ∈ chungCentralIndices n P, chungCarryCount n k q ≤ chungCarryTarget n p q)\n\n/-- A finite test in terms of the digits of n, k, and n - k. -/\ndef chungDigitException (n P p : ℕ) : Bool :=\n  haveI : Decidable (chungCarryTargetsMatch n P p) := by\n    unfold chungCarryTargetsMatch\n    infer_instance\n  !decide (chungCarryTargetsMatch n P p)\n\n/-- Chung, arXiv:2612.11603v1, §5, p. 11, Problem, first clause. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n P p e : ℕ, 2 ≤ n → Even n → ¬ IsPrimePow n → chungMaxPrimePower n P p e →\n    ((chungCentralCoprimeCoefficients n P).gcd id ≠ n * p ↔\n      chungDigitException n P p = true)\n",
+    "state": "preparing",
+    "target_digest": "fbe31310ccd52c3fc403872cead74ca4ff4a5ea50801b0c74fc11e1ac0a6fc65"
+  },
+  "target_id": "proposition"
+}
