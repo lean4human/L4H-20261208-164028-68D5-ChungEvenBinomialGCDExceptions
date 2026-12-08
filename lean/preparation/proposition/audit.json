@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The excluded prime powers include 2, 4 and 8. The first eligible row, 6, is within scope.",
+      "clause": "even-exception-domain",
+      "conclusion": "The classification holds at each row in the stated domain.",
+      "definitions": "Nat and Even encode the paper’s positive even row indices. IsPrimePow uses a prime base and a positive exponent.",
+      "dependencies": "The largest prime power exists for every n ≥ 2. The proof audit checked this using the pinned max_exists declaration.",
+      "hypotheses": "The paper’s §1 convention starts at n = 2. The first clause in §5 explicitly restricts to even non-prime-powers and supplies no size threshold.",
+      "nonvacuity": "The eligible rows 6 and 14 have different exceptional status.",
+      "quantifiers": "Every even natural row n ≥ 2 outside the prime powers, and every valid maximal-prime-power triple for that row.",
+      "scope_and_credit": "Chan-Liang Chung, arXiv:2612.11603v1, §5, printed p. 11, first clause of Problem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On an eligible row, P < n. Examples include (n,P,p,e) = (6,5,5,1) and (42,41,41,1).",
+      "clause": "maximum-prime-power",
+      "conclusion": "The Lean predicate supplies the distinguished prime p used on both sides of the classification.",
+      "definitions": "P is the value of the maximum. The prime base p and exponent e are unique by prime factorization of P.",
+      "dependencies": "The frozen predicate is definitionally equal to TrureTuring’s MaxPrimePower at 04381babe019ea5fedd5b1f763512b3abfc10ef7.",
+      "hypotheses": "P lies at or below n, so n − P computes the natural threshold exactly.",
+      "nonvacuity": "2 is one of the candidate prime powers for every n ≥ 2, and the candidates are bounded by n.",
+      "quantifiers": "Comparison is with every prime q and positive exponent f for which q^f ≤ n.",
+      "scope_and_credit": "Chung defines the distinguished power on p. 2 using Granville’s formula for the Soulé threshold.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 6 and P = 5 the candidates 2, 3 and 4 are all excluded by coprimality. The finite gcd is then 0.",
+      "clause": "strict-central-coprime-coefficients",
+      "conclusion": "The image is exactly the set B₁(n), and its finite gcd with id implements the stated convention.",
+      "definitions": "The endpoints are b(n) = n − P and n − b(n) = P. Nat.Coprime is equality of the index gcd to 1.",
+      "dependencies": "B1 and mem_B1_iff at the pinned TrureTuring revision match the definitions. Duplicate coefficient values cannot alter the gcd.",
+      "hypotheses": "The strict inequalities and P ≤ n imply 0 < k < n, so the finite range adds no constraint.",
+      "nonvacuity": "The band for n = 14 and P = 13 has admissible indices, including 3.",
+      "quantifiers": "Filter all k from 0 through n and take their image under Nat.choose n.",
+      "scope_and_credit": "Chung, §1, pp. 2–3, defines the band and B₁ and gives the empty gcd convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "q = p contributes one even when p does not divide n. If p divides n, the indicator adds to its existing exponent.",
+      "clause": "finite-carry-count",
+      "conclusion": "The two counts recover the individual q-valuation of the coefficient and the expected q-valuation of np.",
+      "definitions": "The inequality tests for a carry across the q^i place. Counting q^i ∣ n on that interval computes ν_q(n), and the added indicator computes the extra factor of p in np.",
+      "dependencies": "Kummer’s theorem from p. 1 is Nat.factorization_choose in the fixed Mathlib revision. Nat.factorization_eq_card_pow_dvd_of_lt implements the count of dividing powers.",
+      "hypotheses": "With q prime, Nat.log q n bounds exactly the positive powers q^i ≤ n. With k ≤ n, natural subtraction n − k agrees with integer subtraction.",
+      "nonvacuity": "The counts can be evaluated by finite remainder and divisibility tests.",
+      "quantifiers": "For each prime q ≤ n and each admissible k, count indices i in [1, log_q n].",
+      "scope_and_credit": "Chung uses Kummer’s theorem throughout the paper. The explicit finite test is the formulation in this target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty band fails attainment already at q = 2. At n = 6 this agrees with gcd B₁ = 0 and np = 30. The independently evaluated n = 42 gives gcd B₁ = 3444 and np = 1722.",
+      "clause": "exact-exception-classification",
+      "conclusion": "The equivalence decides the exact exceptional set by a finite test on n and its derived P and p. It covers both implications with no binomial coefficients in the test.",
+      "definitions": "Under the lower bound for all k, the existential upper bound in Lean is equivalent to attaining equality. The Boolean classifier negates the conjunction over primes.",
+      "dependencies": "Use Kummer, the divisibility characterization of a finite gcd and prime valuations of positive naturals. The fixed Lean solution proves the entire biconditional.",
+      "hypotheses": "Every coefficient at an admissible index is positive. Neither any such coefficient nor np has a prime factor above n.",
+      "nonvacuity": "Independent Lean evaluation returned true at 6, 12 and 42 and false at 14.",
+      "quantifiers": "For each prime q ≤ n, all admissible k must reach the baseline and at least one admissible k must attain it. The witnesses may depend on q.",
+      "scope_and_credit": "The classification covers Chung’s first clause. The following infinitude and valuation-bound clauses have separate targets. Chung’s Theorem 4.5 proves exceptions in the family 2^r + 2 for r ≥ 3.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c3313d7817fa68cdf2448343b6d1c99fe65a1f4dc8ff35af180ae2fb0e7d712e",
+  "repository": "lean4human/L4H-20261208-164028-68D5-ChungEvenBinomialGCDExceptions",
+  "reviewer_operation": "site-review-svHn7MJ5aZKDQ0D7kCN8UdcgwRUX2c7LS10J-GFeJ1M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The domain, distinguished maximal prime power, strict band, coprimality, coefficient image and empty gcd agree with Chung’s paper. The bounded carry predicate uses only prime powers, divisibility, residues and coprimality and is computable for every eligible row. Its biconditional with gcd B₁(n) ≠ np therefore characterizes all rows asked for in the first clause, including the empty band and rows outside Chung’s proved family. The separate second and third clauses and Conjectures 5.1–5.3 were checked against their respective records. The original and frozen target files have the recorded digest, and the complete positive solution was compiled independently.",
+  "source_digest": "cf1606200b3bf2e2b0db48840366750356c80405a36d9c7a1fab9ce3af8df909",
+  "target_id": "proposition"
+}
