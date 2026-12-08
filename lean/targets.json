@@ -24,6 +24,30 @@
           "value": "这个判据把偶数异常行的分类化为对有限多个素数及合格下标的进位检验。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 6, P = 5 and the coprime band is empty. The paper’s gcd convention gives 0, and the classifier reports an exception. Row 42 also gives an exception and row 14 passes.",
+        "correspondence": {
+          "conclusion": "The row is exceptional precisely when a prime ≤ n fails the universal lower-bound and existential attainment test on its base-q carry counts.",
+          "correspondence": "The left side of the biconditional is the source’s exceptional set. The right side computes membership from n by bounded prime power enumeration, coprimality, residues and divisibility. Kummer identifies the carry count with the coefficient valuation, and taking the minimum recovers the finite gcd for a nonempty band. The attainment clause handles the empty band.",
+          "definitions": "Chung’s largest prime power, strict central coprime index set and finite gcd are implemented by chungMaxPrimePower, chungCentralIndices and the gcd of chungCentralCoprimeCoefficients.",
+          "hypotheses": "Every even n ≥ 2 outside the prime powers, with its maximal prime power P = p^e. All admissible k obey n − P < k < P and gcd(n,k) = 1.",
+          "reviewer": "site-review-svHn7MJ5aZKDQ0D7kCN8UdcgwRUX2c7LS10J-GFeJ1M",
+          "scope": "The first clause of the unnumbered Problem in full. The adjacent questions concern infinitude outside 2^r + 2 and the upper bound on excess valuations.",
+          "source_statement": "Chan-Liang Chung, arXiv:2612.11603v1, §5, printed p. 11. “Determine the even integers n that are not prime powers and satisfy gcd B₁(n) ≠ np.”"
+        },
+        "dependencies": "The target and exact proof use Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679. The matching definitions and maximal-power existence were independently checked at TrureTuring 04381babe019ea5fedd5b1f763512b3abfc10ef7.",
+        "domains": "Natural rows, prime bases, positive exponents and bounded natural indices. The gcd is taken on the finite set of positive coefficient values when its index set is nonempty.",
+        "evidence": {
+          "audit_sha256": "f74e07336b188b0b4144a9ae21aebf7828b0ddda6f27aa8acba40d9a9b9c47a4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c3313d7817fa68cdf2448343b6d1c99fe65a1f4dc8ff35af180ae2fb0e7d712e"
+        },
+        "nonvacuity": "The distinguished maximal prime power exists for every eligible n. Lean independently verified both exceptional and ordinary examples.",
+        "preparer": "site-publication-36c54992ff1de03edfdead9820d8f976cfafa4a1",
+        "reviewer": "site-review-svHn7MJ5aZKDQ0D7kCN8UdcgwRUX2c7LS10J-GFeJ1M",
+        "source_sha256": "cf1606200b3bf2e2b0db48840366750356c80405a36d9c7a1fab9ce3af8df909",
+        "target_digest": "fbe31310ccd52c3fc403872cead74ca4ff4a5ea50801b0c74fc11e1ac0a6fc65"
+      },
       "source": {
         "authors": [
           "Chan-Liang Chung"
@@ -34,7 +58,7 @@
         "revision": "36c54992ff1de03edfdead9820d8f976cfafa4a1",
         "sha256": "cf1606200b3bf2e2b0db48840366750356c80405a36d9c7a1fab9ce3af8df909"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fbe31310ccd52c3fc403872cead74ca4ff4a5ea50801b0c74fc11e1ac0a6fc65"
     }
   }
